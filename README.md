@@ -52,7 +52,7 @@ Challenge the AI and earn XP to unlock higher difficulty levels.
 1. Clone this repository:
 
    ```bash
-   git clone https://github.com/YOUR-USERNAME/NEON-TIC-TAC-TOE.git
+   git clone https://github.com/jayanimadhuka2-cell/NEON-TIC-TAC-TOE.git
    ```
 
 2. Open the project folder.
