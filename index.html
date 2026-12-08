@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <title>Neon Tic Tac Toe</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="page-glow glow-one"></div>
+  <div class="page-glow glow-two"></div>
+
+  <main class="app">
+    <header class="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> THE CLASSIC, REIMAGINED</div>
+      <h1>NEON <span>TIC TAC TOE</span></h1>
+      <p class="subtitle">Think ahead. Make your move. Own the board.</p>
+    </header>
+
+    <section class="progress-panel panel">
+      <div class="progress-top">
+        <div>
+          <p class="section-kicker">YOUR JOURNEY</p>
+          <h2 id="currentLevelName">LEVEL 01 - BEGINNER</h2>
+        </div>
+        <div class="xp-pill"><span>✦</span> <strong id="totalXP">0</strong> XP</div>
+      </div>
+      <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+      <div class="progress-meta">
+        <span id="xpProgressText">0 / 100 XP</span>
+        <span id="winProgressText">0 / 2 WINS</span>
+      </div>
+      <p id="nextLevelText" class="next-level-text">Win matches to unlock the next challenge.</p>
+    </section>
+
+    <section class="level-panel panel" id="difficultySection">
+      <div class="section-heading">
+        <div><p class="section-kicker">CHOOSE YOUR CHALLENGE</p><h2>DIFFICULTY LEVELS</h2></div>
+        <span class="small-note">Unlock as you progress</span>
+      </div>
+      <div id="levelsGrid" class="levels-grid"></div>
+    </section>
+
+    <section class="game-layout">
+      <div class="game-panel panel">
+        <div class="mode-row">
+          <div>
+            <p class="section-kicker">GAME MODE</p>
+            <h2>SELECT MODE</h2>
+          </div>
+          <div class="mode-switch">
+            <button class="mode-btn active" data-mode="computer" type="button">VS COMPUTER</button>
+            <button class="mode-btn" data-mode="twoPlayer" type="button">2 PLAYERS</button>
+          </div>
+        </div>
+        <p id="modeNote" class="mode-note">Complete challenges against the computer to earn XP.</p>
+
+        <div class="scoreboard">
+          <div class="score-card score-x">
+            <span id="nameX" class="score-name">YOU · X</span>
+            <strong id="scoreX">0</strong>
+            <small id="countX">0 / 3 MARKS</small>
+          </div>
+          <div class="score-card score-draw">
+            <span class="score-name">DRAWS</span>
+            <strong id="scoreDraw">0</strong>
+            <small>MATCHES</small>
+          </div>
+          <div class="score-card score-o">
+            <span id="nameO" class="score-name">CPU · O</span>
+            <strong id="scoreO">0</strong>
+            <small id="countO">0 / 3 MARKS</small>
+          </div>
+        </div>
+
+        <div class="turn-line">
+          <span class="turn-dot"></span>
+          <span id="turnText">YOUR TURN</span>
+        </div>
+        <div id="resultMessage" class="result-message" aria-live="polite">LET'S PLAY!</div>
+
+        <div class="board" id="gameBoard" aria-label="Tic tac toe board">
+          <button class="cell" data-index="0" aria-label="Cell 1"></button>
+          <button class="cell" data-index="1" aria-label="Cell 2"></button>
+          <button class="cell" data-index="2" aria-label="Cell 3"></button>
+          <button class="cell" data-index="3" aria-label="Cell 4"></button>
+          <button class="cell" data-index="4" aria-label="Cell 5"></button>
+          <button class="cell" data-index="5" aria-label="Cell 6"></button>
+          <button class="cell" data-index="6" aria-label="Cell 7"></button>
+          <button class="cell" data-index="7" aria-label="Cell 8"></button>
+          <button class="cell" data-index="8" aria-label="Cell 9"></button>
+        </div>
+
+        <p class="board-hint"><span class="hint-dot"></span> The oldest mark glows when it is about to move.</p>
+        <div class="game-actions">
+          <button id="restartBtn" class="primary-btn" type="button">↻ RESTART ROUND</button>
+          <button id="resetBtn" class="secondary-btn" type="button">RESET SCORES</button>
+        </div>
+      </div>
+
+      <aside class="rules-panel panel">
+        <p class="section-kicker">HOW TO PLAY</p>
+        <h2>THE MOVING<br>MARK RULE</h2>
+        <div class="rule-visual">
+          <div class="mini-cell x-mark">X</div><div class="mini-cell x-mark">X</div><div class="mini-cell x-mark oldest-mini">X</div>
+          <span class="rule-arrow">→</span>
+          <div class="mini-cell x-mark">X</div><div class="mini-cell x-mark">X</div><div class="mini-cell new-mini">+</div>
+        </div>
+        <ol class="rules-list">
+          <li><span>01</span><div>Each player can have a maximum of <b>3 marks</b> on the board.</div></li>
+          <li><span>02</span><div>When you place your 4th mark, your <b>oldest mark disappears</b>.</div></li>
+          <li><span>03</span><div>Make a line of 3 marks horizontally, vertically, or diagonally to win.</div></li>
+        </ol>
+        <div class="xp-info">
+          <p class="section-kicker">XP REWARDS</p>
+          <div><span>Victory</span><b class="reward-win">+50 XP</b></div>
+          <div><span>Draw</span><b>+20 XP</b></div>
+          <div><span>Defeat</span><b>+10 XP</b></div>
+          <small>XP and wins are earned only in VS COMPUTER mode.</small>
+        </div>
+      </aside>
+    </section>
+
+    <footer>NEON TIC TAC TOE <span>•</span> BUILT TO CHALLENGE YOUR MIND</footer>
+  </main>
+
+  <div id="unlockToast" class="unlock-toast" role="status" aria-live="polite">
+    <div class="toast-icon">✦</div>
+    <div><strong id="toastTitle">LEVEL UNLOCKED!</strong><p id="toastDescription">A new challenge is waiting.</p></div>
+  </div>
+</body>
+</html>
